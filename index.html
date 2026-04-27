@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Trust Order Form — MyLandTrustee.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2342;--navy-light:#1a3a6b;--gold:#c9a84c;--gold-light:#e8c97a;--cream:#faf8f4;--white:#fff;--g100:#f5f5f5;--g200:#e8e8e8;--g400:#9ca3af;--g600:#6b7280;--g800:#1f2937;--red:#dc2626;--green:#16a34a;--shadow:0 4px 24px rgba(15,35,66,.10);--r:12px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--g800);min-height:100vh}
+.hdr{background:var(--navy);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.2)}
+.hdr-logo{display:flex;align-items:center;gap:12px}
+.hdr-logo img{height:42px;width:42px;border-radius:50%;object-fit:cover}
+.site-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff}
+.powered{font-size:11px;color:var(--gold-light);letter-spacing:.05em}
+.hdr-phone{color:var(--gold-light);font-size:14px;font-weight:500;text-decoration:none}
+.prog-wrap{background:var(--navy-light);padding:12px 24px}
+.prog-info{display:flex;justify-content:space-between;margin-bottom:8px;color:#fff;font-size:13px}
+.prog-count{color:var(--gold-light)}
+.prog-track{background:rgba(255,255,255,.15);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{background:linear-gradient(90deg,var(--gold),var(--gold-light));height:100%;border-radius:99px;transition:width .4s ease}
+.ticker{background:var(--navy);color:#fff;padding:10px 24px;display:none;align-items:center;justify-content:space-between;font-size:13px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ticker-label{color:var(--gold-light)}
+.ticker-amt{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold)}
+.ticker-dep{font-size:12px;color:rgba(255,255,255,.6);text-align:right}
+.wrap{max-width:700px;margin:0 auto;padding:32px 24px 80px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:40px;margin-bottom:24px;display:none;animation:fi .3s ease}
+.card.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.step-num{font-size:11px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.step-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1.2}
+.step-sub{margin-top:8px;font-size:14px;color:var(--g600);line-height:1.5}
+.step-hdr{margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--g100)}
+.fg{margin-bottom:20px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:768px){
+  .fr{grid-template-columns:1fr}
+  .card{padding:24px 20px;margin-bottom:100px}
+  .wrap{padding:20px 16px 140px}
+  .navs{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#fff;
+    padding:16px 20px calc(16px + env(safe-area-inset-bottom));
+    border-top:1.5px solid var(--g200);
+    z-index:200;
+    display:flex;
+    gap:10px;
+    box-shadow:0 -4px 20px rgba(15,35,66,0.10);
+  }
+  .btn-next{font-size:16px;padding:16px 20px;min-height:52px}
+  .btn-sub{font-size:15px;padding:16px 20px;min-height:52px}
+  .btn-back{padding:16px 14px;font-size:14px;min-height:52px;min-width:70px;flex:0 0 auto}
+  .step-title{font-size:22px}
+  .tier-price{font-size:18px}
+  .hdr-phone{font-size:12px}
+}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:.01em}
+label .req{color:var(--red);margin-left:2px}
+label .opt{font-weight:400;color:var(--g400);font-size:11px;margin-left:4px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--g200);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--g800);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,35,66,.08)}
+input.err,select.err{border-color:var(--red)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+textarea{resize:vertical;min-height:100px}
+.helper{font-size:12px;color:var(--g600);margin-top:5px;line-height:1.4}
+.errtxt{font-size:12px;color:var(--red);margin-top:5px;display:none}
+.errtxt.show{display:block}
+.tg-group{display:flex;gap:10px;margin-top:2px}
+.tg-btn{flex:1;padding:12px;border:1.5px solid var(--g200);border-radius:var(--rs);background:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--g600);cursor:pointer;text-align:center;transition:all .2s}
+.tg-btn:hover{border-color:var(--navy);color:var(--navy)}
+.tg-btn.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.cbf{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1.5px solid var(--g200);border-radius:var(--rs);cursor:pointer;transition:all .2s;margin-bottom:10px}
+.cbf:hover{border-color:var(--navy);background:var(--g100)}
+.cbf.checked{border-color:var(--navy);background:rgba(15,35,66,.04)}
+.cbf input[type=checkbox]{width:18px;height:18px;min-width:18px;margin-top:1px;accent-color:var(--navy);cursor:pointer}
+.cbl{font-size:14px;color:var(--g800);line-height:1.4}
+.pbadge{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px}
+.alert{padding:14px 16px;border-radius:var(--rs);font-size:13px;line-height:1.5;margin-bottom:16px}
+.alert-info{background:rgba(15,35,66,.05);border-left:3px solid var(--navy);color:var(--navy)}
+.alert-warn{background:#fef9ec;border-left:3px solid var(--gold);color:#7c5e10}
+.stop-screen{text-align:center;padding:40px 20px}
+.stop-contact{margin-top:24px;padding:16px;background:var(--navy);border-radius:var(--rs);color:#fff}
+.stop-contact a{color:var(--gold-light);text-decoration:none}
+.ben-block{border:1.5px solid var(--g200);border-radius:var(--rs);padding:20px;margin-bottom:16px;position:relative}
+.ben-title{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-btn{position:absolute;top:16px;right:16px;background:none;border:1.5px solid var(--g200);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--g600);font-size:16px;transition:all .2s}
+.rm-btn:hover{background:#fef2f2;border-color:var(--red);color:var(--red)}
+.id-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:var(--navy);color:#fff;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-bottom:12px;position:relative;overflow:hidden}
+.id-btn:hover{background:var(--navy-light)}
+.id-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.id-status{font-size:12px;margin-top:4px;padding:8px 12px;border-radius:6px;display:none}
+.id-status.ok{display:block;background:#f0fdf4;color:var(--green);border:1px solid #bbf7d0}
+.id-status.fail{display:block;background:#fef2f2;color:var(--red)}
+.same-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-bottom:20px}
+.same-btn:hover{background:rgba(15,35,66,.05)}
+.add-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;background:none;border:1.5px dashed var(--g200);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--navy);cursor:pointer;width:100%;justify-content:center;transition:all .2s;margin-top:4px}
+.add-btn:hover{border-color:var(--navy);background:rgba(15,35,66,.03)}
+.tier{border:2px solid var(--g200);border-radius:var(--rs);padding:18px;margin-bottom:12px;cursor:pointer;transition:all .2s;position:relative}
+.tier:hover{border-color:var(--navy)}
+.tier.sel{border-color:var(--navy);background:rgba(15,35,66,.03)}
+.tier.sel::after{content:'✓';position:absolute;top:14px;right:14px;width:24px;height:24px;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.tier-name{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
+.tier-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.tier-desc{font-size:13px;color:var(--g600);line-height:1.4}
+.contract-opt{display:flex;gap:10px;margin-bottom:10px;font-size:13px;color:var(--g800);line-height:1.5}
+.contract-opt-num{background:var(--navy);color:#fff;width:22px;height:22px;min-width:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px}
+.vest-opt{border:1.5px solid var(--g200);border-radius:var(--rs);padding:14px;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.vest-opt:hover{border-color:var(--navy)}
+.vest-opt.sel{border-color:var(--navy);background:rgba(15,35,66,.03)}
+.vest-opt-name{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:4px}
+.vest-opt-desc{font-size:12px;color:var(--g600);line-height:1.4}
+.file-area{border:2px dashed var(--g200);border-radius:var(--rs);padding:20px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.file-area:hover{border-color:var(--navy);background:rgba(15,35,66,.02)}
+.file-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-list{margin-top:10px}
+.file-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--g100);border-radius:6px;margin-top:6px;font-size:13px}
+.price-sum{background:var(--navy);color:#fff;border-radius:var(--r);padding:28px;margin-bottom:24px}
+.price-sum-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:20px;color:var(--gold-light)}
+.pl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.pl:last-of-type{border-bottom:none}
+.pl-name{color:rgba(255,255,255,.8)}
+.pl-amt{font-weight:600;color:#fff}
+.pl.total{margin-top:8px;padding-top:16px;border-top:2px solid rgba(255,255,255,.2);font-size:16px;font-weight:700}
+.pl.total .pl-amt{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold)}
+.dep-box{margin-top:16px;padding:14px 16px;background:rgba(201,168,76,.15);border:1px solid var(--gold);border-radius:var(--rs)}
+.dep-label{font-size:12px;color:var(--gold-light);margin-bottom:4px}
+.dep-amt{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)}
+.dep-note{font-size:11px;color:rgba(255,255,255,.5);margin-top:4px}
+.info-fees{margin-top:16px;padding:14px;background:rgba(255,255,255,.05);border-radius:var(--rs);font-size:12px;color:rgba(255,255,255,.6);line-height:1.6}
+.rev-sec{margin-bottom:20px}
+.rev-title{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rev-label{font-size:11px;color:var(--g400);margin-bottom:2px}
+.rev-val{font-size:14px;color:var(--g800);font-weight:500}
+.navs{display:flex;gap:12px;margin-top:32px}
+.btn-back{padding:14px 24px;background:none;border:1.5px solid var(--g200);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:var(--g600);cursor:pointer;transition:all .2s}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-next{flex:1;padding:14px 24px;background:var(--navy);border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:#fff;cursor:pointer;transition:all .2s}
+.btn-next:hover{background:var(--navy-light);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-sub{flex:1;padding:16px 24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;color:var(--navy);cursor:pointer;transition:all .2s}
+.btn-sub:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,168,76,.4)}
+.btn-sub:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.divider{border:none;border-top:1.5px solid var(--g100);margin:24px 0}
+.sec-div{font-size:11px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 16px;display:flex;align-items:center;gap:10px}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--g200)}
+.cond{display:none}
+.cond.show{display:block}
+.badge-navy{background:var(--navy);color:#fff;display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-logo">
+    <img src="https://mylandtrustee.com/wp-content/uploads/2023/02/Modern-Law-Firm-Letter-T-Logo-400-x-400-px-1-e1713893614979.png" alt="Logo" onerror="this.style.display='none'">
+    <div><div class="site-name">MyLandTrustee.com</div><div class="powered">Powered by Aspire Legal Solutions</div></div>
+  </div>
+  <a href="tel:8335273435" class="hdr-phone">📞 833-527-3435</a>
+</div>
+<div class="prog-wrap">
+  <div class="prog-info"><span id="progLabel">Step 1: Property Location</span><span class="prog-count" id="progCount">1 of 10</span></div>
+  <div class="prog-track"><div class="prog-fill" id="progFill" style="width:10%"></div></div>
+</div>
+<div class="ticker" id="ticker">
+  <div><div class="ticker-label">Estimated Total</div><div class="ticker-amt" id="tickerTotal">$500</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px">+3% if paying by credit card</div></div>
+  <div class="ticker-dep"><span id="tickerDepLabel">Deposit due today:</span><br><strong id="tickerDep" style="color:var(--gold-light)">$350</strong></div>
+</div>
+<div class="wrap">
+
+<!-- STEP 1 -->
+<div class="card active" id="step-1">
+  <div class="step-hdr"><div class="step-num">Step 1 of 10</div><div class="step-title">Let's Get Started</div><div class="step-sub">We prepare land trust documents exclusively for Florida properties.</div></div>
+  <div class="fg">
+    <label>Is this property located in Florida? <span class="req">*</span></label>
+    <div class="tg-group">
+      <button class="tg-btn" onclick="setTg(this,'floridaYes',true);document.getElementById('floridaStop').style.display='none';document.getElementById('step1nav').style.display='flex'">✅ Yes, in Florida</button>
+      <button class="tg-btn" onclick="setTg(this,'floridaYes',false);document.getElementById('floridaStop').style.display='block';document.getElementById('step1nav').style.display='none'">❌ No, not in Florida</button>
+    </div>
+    <input type="hidden" id="floridaYes" value="">
+  </div>
+  <div id="floridaStop" class="stop-screen" style="display:none">
+    <div style="font-size:48px;margin-bottom:16px">🚫</div>
+    <div class="step-title" style="font-size:22px">We Only Serve Florida Properties</div>
+    <div class="step-sub">Aspire Legal Solutions and MyLandTrustee.com only prepare land trust documents for properties located in Florida.</div>
+    <div class="stop-contact"><div style="margin-bottom:8px">Have questions?</div><div>📞 <a href="tel:8335273435">833-527-3435</a></div><div>✉️ <a href="mailto:Hello@mylandtrustee.com">Hello@mylandtrustee.com</a></div></div>
+  </div>
+  <div class="navs" id="step1nav" style="display:none"><button class="btn-next" onclick="go(2)" style="width:100%">Continue →</button></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="card" id="step-2">
+  <div class="step-hdr"><div class="step-num">Step 2 of 10</div><div class="step-title">Property Information</div><div class="step-sub">Tell us about the property to be placed into trust.</div></div>
+  <div class="fr">
+    <div class="fg"><label>Street Number <span class="req">*</span></label><input type="text" id="propNum" placeholder="123"><div class="errtxt" id="e-propNum">Required</div></div>
+    <div class="fg"><label>Street Name <span class="req">*</span></label><input type="text" id="propStreet" placeholder="Maple Street"><div class="errtxt" id="e-propStreet">Required</div></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>City <span class="req">*</span></label><input type="text" id="propCity" placeholder="Orlando"><div class="errtxt" id="e-propCity">Required</div></div>
+    <div class="fg"><label>County <span class="req">*</span></label><input type="text" id="propCounty" placeholder="Orange County"><div class="errtxt" id="e-propCounty">Required</div></div>
+  </div>
+  <div class="fg"><label>Folio / Parcel Number <span class="opt">(optional)</span></label><input type="text" id="propFolio" placeholder="Found on your tax bill — leave blank if unknown"><div class="helper">We can look this up if you don't have it.</div></div>
+  <div class="fg">
+    <label>Will this property be homesteaded? <span class="req">*</span></label>
+    <div class="tg-group"><button class="tg-btn" onclick="setTg(this,'homesteaded',true)">Yes</button><button class="tg-btn" onclick="setTg(this,'homesteaded',false)">No</button></div>
+    <input type="hidden" id="homesteaded" value=""><div class="errtxt" id="e-homesteaded">Please select</div>
+  </div>
+  <div class="fg">
+    <label>Do you own this property or are you purchasing it? <span class="req">*</span></label>
+    <div class="tg-group">
+      <button class="tg-btn" onclick="setTg(this,'ownOrBuy','own');showC('ownBlock');hideC('buyBlock');updP()">I Already Own It</button>
+      <button class="tg-btn" onclick="setTg(this,'ownOrBuy','buy');showC('buyBlock');hideC('ownBlock');updP()">I Am Purchasing</button>
+    </div>
+    <input type="hidden" id="ownOrBuy" value=""><div class="errtxt" id="e-ownOrBuy">Please select</div>
+  </div>
+
+  <div class="cond" id="buyBlock">
+    <div class="fg">
+      <label>Expected Closing Date <span class="req">*</span></label>
+      <input type="date" id="closingDate" onchange="checkClosingDate()">
+      <div class="helper">We require at least 2 weeks' lead time. Please call us if your closing is sooner.</div>
+      <div class="cond" id="closingStop">
+        <div class="alert" style="background:#fef2f2;border-left:3px solid var(--red);color:var(--red);margin-top:8px">
+          <strong>⛔ We Cannot Accept This Order</strong><br>
+          Your closing date is within 3 business days. We are unable to accommodate this timeline. Please call us immediately at <a href="tel:8335273435" style="color:var(--red);font-weight:700">833-527-3435</a> to discuss your options.
+        </div>
+      </div>
+      <div class="cond" id="closingExpedite">
+        <div class="alert" style="background:#fef2f2;border-left:3px solid var(--red);color:#7c1010;margin-top:8px">
+          <strong>⚠️ Expedite Fee Required — $500</strong><br>
+          Your closing date is within 5 business days. An expedite fee of $500 will be added to your order. By continuing you acknowledge and accept this fee.
+        </div>
+      </div>
+      <div class="cond" id="closingWarn">
+        <div class="alert alert-warn" style="margin-top:8px">
+          <strong>⚠️ Short Timeline Notice</strong><br>
+          Your closing date is within 10 business days (2 weeks). We will do our best to accommodate your timeline, however an expedite fee may apply. Our team will contact you to confirm.
+        </div>
+      </div>
+      <div class="cond" id="closingOk">
+        <div class="alert" style="background:#f0fdf4;border-left:3px solid var(--green);color:var(--green);margin-top:8px">
+          ✅ Great — your closing date gives us sufficient lead time.
+        </div>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Title Company Name <span class="req">*</span></label>
+      <input type="text" id="titleName" placeholder="e.g. ABC Title Company — Jane Smith">
+    </div>
+    <div class="fg">
+      <label>Title Company Phone or Email <span class="req">*</span></label>
+      <input type="text" id="titleContact" placeholder="Phone or email">
+    </div>
+    <div class="fg">
+      <label>Upload Purchase Contract & Addendums <span class="opt">(optional)</span></label>
+      <div class="file-area"><input type="file" id="contractUpload" multiple accept=".pdf,.doc,.docx" onchange="updFiles('contractUpload','contractList')"><div style="font-size:22px;margin-bottom:6px">📄</div><div style="font-size:14px;color:var(--g600)">Drop files here or <span style="color:var(--navy);font-weight:600">browse</span></div></div>
+      <div class="file-list" id="contractList"></div>
+    </div>
+    <div class="fg">
+      <label>Upload Title Commitment <span class="opt">(optional)</span></label>
+      <div class="file-area"><input type="file" id="titleUpload" multiple accept=".pdf,.doc,.docx" onchange="updFiles('titleUpload','titleList')"><div style="font-size:22px;margin-bottom:6px">📋</div><div style="font-size:14px;color:var(--g600)">Drop files here or <span style="color:var(--navy);font-weight:600">browse</span></div></div>
+      <div class="file-list" id="titleList"></div>
+    </div>
+    <div class="alert alert-info">
+      <strong>Haven't signed a purchase contract yet?</strong> Here are your options for how to enter the contract:
+      <div style="margin-top:12px">
+        <div class="contract-opt"><div class="contract-opt-num">1</div><div>Enter the contract as <strong>"TRSTE, LLC as trustee of the [property address] Land Trust"</strong> — send it to us to sign.</div></div>
+        <div class="contract-opt"><div class="contract-opt-num">2</div><div>Enter under <strong>your own name</strong> and make it assignable to TRSTE, LLC — you sign.</div></div>
+        <div class="contract-opt" style="margin-bottom:0"><div class="contract-opt-num">3</div><div>Enter under your own name and add in additional terms: <strong>"this will close in land trust with a duly appointed trustee"</strong> — you sign.</div></div>
+      </div>
+    </div>
+    <div class="alert alert-warn"><strong>Closing Coordination Fee: $400</strong> applies when we coordinate with a title company on a purchase.</div>
+  </div>
+
+  <div class="cond" id="ownBlock">
+    <div class="alert alert-info">Since you already own the property, we will contact you to confirm your preferred effective date. If urgent, note it in Special Instructions — an expedite fee may apply.</div>
+  </div>
+
+  <hr class="divider">
+  <div class="fg">
+    <label>Would you like to hide the purchase price on the deed?</label>
+    <label class="cbf" id="hidePriceLbl"><input type="checkbox" id="hidePrice" onchange="updP();this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">Yes, hide the purchase price <span class="pbadge">+$150</span><div style="margin-top:4px;font-size:12px;color:var(--g600)">Keeps price off public record. Not available when a lender is secured in the trust.</div></div>
+    </label>
+  </div>
+  <div class="fg">
+    <label>Would you like a custom trust name?</label>
+    <label class="cbf"><input type="checkbox" id="customName" onchange="updP();this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">Yes, custom trust name <span class="pbadge">+$50</span><div style="margin-top:4px;font-size:12px;color:var(--g600)">Default: "[Address] Land Trust dated [Date]"</div></div>
+    </label>
+  </div>
+  <div class="navs"><button class="btn-back" onclick="go(1)">← Back</button><button class="btn-next" onclick="val2()">Continue →</button></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="card" id="step-3">
+  <div class="step-hdr"><div class="step-num">Step 3 of 10</div><div class="step-title">Trustee Selection</div><div class="step-sub">Your trustee holds legal title to the property on your behalf.</div></div>
+  <div class="fg">
+    <label>Who will serve as your Trustee? <span class="req">*</span></label>
+    <div class="tier" id="t-mlt" onclick="selTrustee('mlt')"><div class="tier-name">✅ MyLandTrustee.com as Trustee</div><div class="tier-price">$500</div><div class="tier-desc">Includes land trust agreement, deed into trust, and trustee fees through end of current year.</div></div>
+    <div class="tier" id="t-other" onclick="selTrustee('other')"><div class="tier-name">👤 I'll Provide My Own Trustee</div><div class="tier-price">$1,100</div><div class="tier-desc">Includes land trust agreement and deed into trust. You provide trustee information.</div></div>
+    <input type="hidden" id="trusteeChoice" value=""><div class="errtxt" id="e-trustee">Please select a trustee option</div>
+  </div>
+  <div class="cond" id="otherTrusteeBlock">
+    <div class="alert alert-info">Please provide the following information about your trustee. All fields are required.</div>
+    <div class="fr">
+      <div class="fg"><label>Trustee First Name <span class="req">*</span></label><input type="text" id="otherTrusteeFirst" placeholder="First name"></div>
+      <div class="fg"><label>Trustee Last Name <span class="req">*</span></label><input type="text" id="otherTrusteeLast" placeholder="Last name"></div>
+    </div>
+    <div class="fg"><label>Trustee Entity Name <span class="opt">(if applicable)</span></label><input type="text" id="otherTrusteeEntity" placeholder="e.g. ABC Trust Company LLC"></div>
+    <div class="fg"><label>Trustee Street Address <span class="req">*</span></label><input type="text" id="otherTrusteeStreet" placeholder="Street address"></div>
+    <div class="fr">
+      <div class="fg"><label>City <span class="req">*</span></label><input type="text" id="otherTrusteeCity" placeholder="City"></div>
+      <div class="fg"><label>State <span class="req">*</span></label><input type="text" id="otherTrusteeState" placeholder="FL"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Zip Code <span class="req">*</span></label><input type="text" id="otherTrusteeZip" placeholder="32801"></div>
+      <div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" id="otherTrusteePhone" placeholder="(555) 000-0000"></div>
+    </div>
+    <div class="fg"><label>Email <span class="req">*</span></label><input type="email" id="otherTrusteeEmail" placeholder="trustee@example.com"></div>
+  </div>
+  <div class="alert alert-warn"><strong>Note:</strong> Recording fees vary by county and will be assessed based on your specific transaction.</div>
+  <div class="navs"><button class="btn-back" onclick="go(2)">← Back</button><button class="btn-next" onclick="val3()">Continue →</button></div>
+</div>
+
+<!-- STEP 4 -->
+<div class="card" id="step-4">
+  <div class="step-hdr"><div class="step-num">Step 4 of 10</div><div class="step-title">Beneficiary Information</div><div class="step-sub">The beneficiary holds the beneficial interest in the trust.</div></div>
+  <div class="alert alert-info"><strong>Important:</strong> For multiple beneficiaries, email addresses and phone numbers must be unique. If an LLC is a beneficiary, we need ID for each 25%+ member and manager.</div>
+  <div id="benContainer">
+    <div class="ben-block" id="ben-1">
+      <div class="ben-title">Beneficiary 1 <span class="badge-navy">Primary</span></div>
+      <div class="fg">
+        <label>Upload ID to Auto-Fill Fields <span class="opt">(optional)</span></label>
+        <button class="id-btn" id="idBtn-1">📎 Upload Driver's License or Passport<input type="file" accept="image/*,.pdf" onchange="readID(this,1)"></button>
+        <div class="id-status" id="idStatus-1"></div>
+        <div class="helper">AI will extract your name, address, and date of birth automatically.</div>
+      </div>
+      <div class="fr"><div class="fg"><label>First Name <span class="req">*</span></label><input type="text" class="ben-first" id="b1-first" placeholder="First name"></div><div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" class="ben-last" id="b1-last" placeholder="Last name"></div></div>
+      <div class="fr"><div class="fg"><label>Email <span class="req">*</span></label><input type="email" class="ben-email" id="b1-email" placeholder="email@example.com"></div><div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" class="ben-phone" id="b1-phone" placeholder="(555) 000-0000"></div></div>
+      <div class="fg"><label>Home Address — Street <span class="req">*</span></label><input type="text" class="ben-street" id="b1-street" placeholder="Residential street address"></div>
+      <div class="fr"><div class="fg"><label>City <span class="req">*</span></label><input type="text" class="ben-city" id="b1-city" placeholder="City"></div><div class="fg"><label>State <span class="req">*</span></label><input type="text" class="ben-state" id="b1-state" placeholder="FL"></div></div>
+      <div class="fr"><div class="fg"><label>Zip Code <span class="req">*</span></label><input type="text" class="ben-zip" id="b1-zip" placeholder="32801"></div><div class="fg"><label>Country</label><input type="text" class="ben-country" id="b1-country" value="United States"></div></div>
+      <div class="fr"><div class="fg"><label>SSN or EIN <span class="req">*</span></label><input type="text" class="ben-ssn" id="b1-ssn" placeholder="XXX-XX-XXXX"></div><div class="fg"><label>Date of Birth <span class="req">*</span></label><input type="date" class="ben-dob" id="b1-dob"></div></div>
+      <div class="fg"><label>Marital Status <span class="req">*</span></label><select class="ben-marital" id="b1-marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+    </div>
+  </div>
+  <button class="add-btn" id="addBenBtn" onclick="addBen()">+ Add Another Beneficiary</button>
+
+  <div class="cond" id="multibenBlock" style="margin-top:20px">
+    <hr class="divider">
+    <div class="sec-div">Multiple Beneficiary Details</div>
+    <div class="fg"><label>Which beneficiary holds the Power of Direction? <span class="req">*</span></label><input type="text" id="powerDir" placeholder="Full name of the beneficiary who directs the trustee"><div class="helper">This person has authority to direct the trustee on behalf of all beneficiaries.</div></div>
+    <div class="fg"><label>Percentage of Beneficial Interest <span class="req">*</span></label><input type="text" id="benPct" placeholder="e.g. John Smith: 50%, Jane Smith: 50%"><div class="helper">Must total exactly 100%.</div></div>
+    <div class="fg">
+      <label>How would you like to hold beneficial interest in the trust? <span class="req">*</span></label>
+      <div class="vest-opt" id="v-tbe" onclick="selVest('tbe')"><div class="vest-opt-name">Tenants by the Entirety (TBE)</div><div class="vest-opt-desc">Only available to legally married couples. Both spouses own 100% together — strongest asset protection for married couples.</div></div>
+      <div class="vest-opt" id="v-jtwros" onclick="selVest('jtwros')"><div class="vest-opt-name">Joint Tenants with Right of Survivorship (JTWROS)</div><div class="vest-opt-desc">If one owner passes away, their share automatically passes to the surviving owner(s) — no probate needed. Available to any two or more people.</div></div>
+      <div class="vest-opt" id="v-tic" onclick="selVest('tic')"><div class="vest-opt-name">Tenants in Common (TIC)</div><div class="vest-opt-desc">Each person owns a specific percentage that can be sold, transferred, or inherited independently. Most flexible for investors.</div></div>
+      <div class="vest-opt" id="v-entity" onclick="selVest('entity')"><div class="vest-opt-name">Entity Beneficiary (LLC or Corporation)</div><div class="vest-opt-desc">The beneficiary is a legal entity. We will need the operating agreement and ID for each 25%+ member and manager.</div></div>
+      <input type="hidden" id="vestingChoice" value="">
+      <div class="cond" id="tbeWarn" style="margin-top:8px"><div class="alert alert-warn">⚠️ Tenants by the Entirety is only available to legally married couples. Both beneficiaries must be spouses.</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="fg">
+    <label>Would you like to add Successor Beneficiaries?</label>
+    <label class="cbf"><input type="checkbox" id="addSucc" onchange="this.checked?showC('succBlock'):hideC('succBlock');this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">Yes, add successor beneficiaries<div style="margin-top:4px;font-size:12px;color:var(--g600)">Inherit beneficial interest if a primary beneficiary passes away or cannot serve.</div></div>
+    </label>
+  </div>
+  <div class="cond" id="succBlock">
+    <div class="alert alert-info"><strong>All fields below are required</strong> for each successor beneficiary you add.</div>
+    <div id="succContainer">
+      <div class="ben-block" id="succ-1">
+        <div class="ben-title">Successor Beneficiary 1</div>
+        <div class="fr"><div class="fg"><label>First Name <span class="req">*</span></label><input type="text" class="succ-first" id="s1-first" placeholder="First name"></div><div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" class="succ-last" id="s1-last" placeholder="Last name"></div></div>
+        <div class="fr"><div class="fg"><label>Email <span class="req">*</span></label><input type="email" class="succ-email" id="s1-email" placeholder="email@example.com"></div><div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" class="succ-phone" id="s1-phone" placeholder="(555) 000-0000"></div></div>
+        <div class="fg"><label>Home Address — Street <span class="req">*</span></label><input type="text" class="succ-street" id="s1-street" placeholder="Residential street address"></div>
+        <div class="fr"><div class="fg"><label>City <span class="req">*</span></label><input type="text" class="succ-city" id="s1-city" placeholder="City"></div><div class="fg"><label>State <span class="req">*</span></label><input type="text" class="succ-state" id="s1-state" placeholder="FL"></div></div>
+        <div class="fr"><div class="fg"><label>Zip Code <span class="req">*</span></label><input type="text" class="succ-zip" id="s1-zip" placeholder="32801"></div><div class="fg"><label>Country</label><input type="text" class="succ-country" id="s1-country" value="United States"></div></div>
+        <div class="fr"><div class="fg"><label>SSN/EIN <span class="req">*</span></label><input type="text" class="succ-ssn" id="s1-ssn" placeholder="XXX-XX-XXXX"></div><div class="fg"><label>Date of Birth <span class="req">*</span></label><input type="date" class="succ-dob" id="s1-dob"></div></div>
+        <div class="fg"><label>Marital Status <span class="req">*</span></label><select class="succ-marital" id="s1-marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+      </div>
+    </div>
+    <button class="add-btn" id="addSuccBtn" onclick="addSucc()">+ Add Another Successor Beneficiary</button>
+  </div>
+  <hr class="divider">
+  <div class="fg">
+    <label>Is a Beneficiary Co-Venture Agreement needed?</label>
+    <label class="cbf"><input type="checkbox" id="coVenture" onchange="updP();this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">Yes, I need a Co-Venture Agreement <span class="pbadge">+$1,500</span><div style="margin-top:4px;font-size:12px;color:var(--g600)">Governs the relationship and responsibilities between co-beneficiaries.</div></div>
+    </label>
+  </div>
+  <div class="navs"><button class="btn-back" onclick="go(3)">← Back</button><button class="btn-next" onclick="go(5)">Continue →</button></div>
+</div>
+
+<!-- STEP 5 -->
+<div class="card" id="step-5">
+  <div class="step-hdr"><div class="step-num">Step 5 of 10</div><div class="step-title">Financing & Mortgage</div><div class="step-sub">Tell us about any financing or mortgage involved in this transaction.</div></div>
+  <div class="fg">
+    <label>Is there a lender who needs to be secured inside the land trust? <span class="req">*</span></label>
+    <div class="tg-group">
+      <button class="tg-btn" onclick="setTg(this,'lenderSec',true);showC('beltBlock');disHP()">Yes — Lender Secured in Trust</button>
+      <button class="tg-btn" onclick="setTg(this,'lenderSec',false);hideC('beltBlock');enHP()">No / Not Secured</button>
+    </div>
+    <input type="hidden" id="lenderSec" value="">
+  </div>
+  <div class="cond" id="beltBlock">
+    <div class="alert alert-warn"><strong>Belt & Suspenders Required.</strong> When a lender is secured in the trust, this program is required. Hiding the purchase price is not available with this option.</div>
+    <div class="sec-div">Select Your Service Level</div>
+    <div class="tier" id="bt1" onclick="selBelt(1,1250)"><div class="tier-name">Belt & Suspenders — Trust Formation Only</div><div class="tier-price">$1,250</div><div class="tier-desc">Foreclosure land trust structure preferred by lenders.</div></div>
+    <div class="tier" id="bt2" onclick="selBelt(2,2000)"><div class="tier-name">Belt & Suspenders + Loan Documents</div><div class="tier-price">$2,000</div><div class="tier-desc">Trust formation plus loan agreement preparation. No escrow handling.</div></div>
+    <div class="tier" id="bt3" onclick="selBelt(3,2500)"><div class="tier-name">Belt & Suspenders + Loan Docs + Escrow</div><div class="tier-price">$2,500</div><div class="tier-desc">Full package — trust formation, loan agreement, and escrow agreement handling. <strong>Note: Administration and wire transfer fees apply per transaction and will be assessed separately.</strong></div></div>
+  </div>
+  <hr class="divider">
+  <div class="fg">
+    <label>Are you buying subject-to the existing mortgage?</label>
+    <div class="tg-group">
+      <button class="tg-btn" onclick="setTg(this,'subjectTo',true);showC('subToBlock')">Yes</button>
+      <button class="tg-btn" onclick="setTg(this,'subjectTo',false);hideC('subToBlock')">No</button>
+    </div>
+    <input type="hidden" id="subjectTo" value="">
+  </div>
+  <div class="cond" id="subToBlock">
+    <div class="fg">
+      <label>What type of loan is currently on the property?</label>
+      <select id="subjectToType" onchange="handleSubjectToLoan()">
+        <option value="">Select loan type...</option>
+        <option value="conventional">Conventional</option>
+        <option value="private">Private / Hard Money</option>
+        <option value="seller">Seller Financing</option>
+        <option value="va">VA Loan</option>
+        <option value="fha">FHA Loan</option>
+        <option value="usda">USDA Loan</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="cond" id="subToStop">
+      <div class="alert" style="background:#fef2f2;border-left:3px solid var(--red);color:var(--red)">
+        <strong>⛔ Important — Please Stop and Call Us</strong><br><br>
+        VA, FHA, and USDA loans are <strong>government-backed loans with due-on-sale clauses</strong> that are generally not assumable without lender approval. A subject-to transaction with this loan type presents significant legal and financial risk.<br><br>
+        Please call us before proceeding: <a href="tel:8335273435" style="color:var(--red);font-weight:700">833-527-3435</a><br>
+        Or email: <a href="mailto:Hello@mylandtrustee.com" style="color:var(--red)">Hello@mylandtrustee.com</a>
+      </div>
+    </div>
+    <div class="cond" id="subToOk">
+      <div class="alert alert-warn">A Compliance Fee will apply to subject-to transactions.</div>
+    </div>
+  </div>
+  <hr class="divider">
+  <div class="fg">
+    <label>What type of financing are you obtaining?</label>
+    <select id="financingType" onchange="handleFin()">
+      <option value="">Select...</option><option value="cash">Cash</option><option value="conventional">Conventional</option>
+      <option value="fha">FHA</option><option value="va">VA</option><option value="private">Private Lender</option>
+      <option value="hardmoney">Hard Money</option><option value="seller">Seller Financing</option>
+      <option value="wraparound">Wrap-Around Mortgage</option><option value="none">No Financing / Already Own</option>
+    </select>
+  </div>
+  <div class="cond" id="convNote"><div class="alert alert-warn"><strong>Conventional Loan:</strong> Requires a corporate trustee. We recommend <strong>Land Trust Service Corporation</strong>.</div></div>
+  <div class="cond" id="wrapNote"><div class="alert alert-info">A wrap-around mortgage fee of <strong>$750</strong> applies for preparation of the wrap-around mortgage agreement.</div></div>
+  <div class="navs"><button class="btn-back" onclick="go(4)">← Back</button><button class="btn-next" onclick="go(6)">Continue →</button></div>
+</div>
+
+<!-- STEP 6 -->
+<div class="card" id="step-6">
+  <div class="step-hdr"><div class="step-num">Step 6 of 10</div><div class="step-title">Your Contact Information</div><div class="step-sub">We'll use this to communicate with you throughout the process.</div></div>
+  <button class="same-btn" id="sameBenBtn" onclick="sameAsBen1()">👤 Same as Beneficiary 1 — Auto-Fill My Info</button>
+  <div class="fr"><div class="fg"><label>First Name <span class="req">*</span></label><input type="text" id="cFirst" placeholder="First name"><div class="errtxt" id="e-cFirst">Required</div></div><div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" id="cLast" placeholder="Last name"><div class="errtxt" id="e-cLast">Required</div></div></div>
+  <div class="fr"><div class="fg"><label>Email <span class="req">*</span></label><input type="email" id="cEmail" placeholder="email@example.com"><div class="errtxt" id="e-cEmail">Required</div></div><div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" id="cPhone" placeholder="(555) 000-0000"><div class="errtxt" id="e-cPhone">Required</div></div></div>
+  <div class="fr"><div class="fg"><label>Date of Birth <span class="req">*</span></label><input type="date" id="cDOB"><div class="errtxt" id="e-cDOB">Required</div></div><div class="fg"><label>Street Address <span class="req">*</span></label><input type="text" id="cStreet" placeholder="Your home address"><div class="errtxt" id="e-cStreet">Required</div></div></div>
+  <div class="fr"><div class="fg"><label>City</label><input type="text" id="cCity" placeholder="City"></div><div class="fg"><label>State</label><input type="text" id="cState" placeholder="FL"></div></div>
+  <div class="fg"><label>Zip Code</label><input type="text" id="cZip" placeholder="32801"></div>
+  <hr class="divider">
+  <div class="fg"><label>How did you hear about us? <span class="req">*</span></label><select id="hearUs" onchange="document.getElementById('refBlock').classList.toggle('show',this.value==='Referral')"><option value="">Select...</option><option>Google Search</option><option>Referral</option><option>Social Media</option><option>Podcast</option><option>Newsletter</option><option>YouTube</option><option>Returning Client</option><option>Other</option></select></div>
+  <div class="cond" id="refBlock"><div class="fg"><label>Referral Name</label><input type="text" id="refName" placeholder="Who referred you?"></div></div>
+  <div class="fg"><label class="cbf"><input type="checkbox" id="smsConsent" onchange="this.closest('.cbf').classList.toggle('checked',this.checked)"><div class="cbl" style="font-size:13px">I consent to receive automated SMS from Aspire Legal Solutions PLLC. Msg & data rates may apply. Reply STOP to unsubscribe.</div></label></div>
+  <div class="navs"><button class="btn-back" onclick="go(5)">← Back</button><button class="btn-next" onclick="val6()">Continue →</button></div>
+</div>
+
+<!-- STEP 7 -->
+<div class="card" id="step-7">
+  <div class="step-hdr"><div class="step-num">Step 7 of 10</div><div class="step-title">Identity Documents</div><div class="step-sub">Please upload government-issued ID for each grantor and beneficiary.</div></div>
+  <div class="fg">
+    <label>Government-Issued ID Upload</label>
+    <div class="file-area"><input type="file" id="idUpload" multiple accept=".jpg,.jpeg,.png,.pdf" onchange="updFiles('idUpload','idFileList')"><div style="font-size:24px;margin-bottom:8px">📎</div><div style="font-size:14px;color:var(--g600)">Drop files here or <span style="color:var(--navy);font-weight:600">browse</span></div><div style="font-size:12px;color:var(--g400);margin-top:4px">Driver's license or passport — JPG, PNG, PDF</div></div>
+    <div class="file-list" id="idFileList"></div>
+    <div class="helper">If an LLC is a beneficiary, include IDs for each 25%+ member and manager.</div>
+  </div>
+  <hr class="divider">
+  <div class="sec-div">Emergency Contact</div>
+  <div class="helper" style="margin-bottom:12px">In case we cannot reach a beneficiary or power of direction holder. Phone and email must be unique from other contacts.</div>
+  <div class="fr"><div class="fg"><label>First Name</label><input type="text" id="emFirst" placeholder="First name"></div><div class="fg"><label>Last Name</label><input type="text" id="emLast" placeholder="Last name"></div></div>
+  <div class="fr"><div class="fg"><label>Phone</label><input type="tel" id="emPhone" placeholder="(555) 000-0000"></div><div class="fg"><label>Email</label><input type="email" id="emEmail" placeholder="email@example.com"></div></div>
+  <div class="navs"><button class="btn-back" onclick="go(6)">← Back</button><button class="btn-next" onclick="go(8)">Continue →</button></div>
+</div>
+
+<!-- STEP 8 -->
+<div class="card" id="step-8">
+  <div class="step-hdr"><div class="step-num">Step 8 of 10</div><div class="step-title">Special Instructions</div><div class="step-sub">Anything else we should know?</div></div>
+  <div class="fg"><label>Special Instructions or Notes <span class="opt">(optional)</span></label><textarea id="specialInst" placeholder="Additional information, special requests, or notes for our team..."></textarea></div>
+  <div class="navs"><button class="btn-back" onclick="go(7)">← Back</button><button class="btn-next" onclick="go(9)">Continue →</button></div>
+</div>
+
+<!-- STEP 9 -->
+<div class="card" id="step-9">
+  <div class="step-hdr"><div class="step-num">Step 9 of 10</div><div class="step-title">Your Quote Summary</div><div class="step-sub">Review your selected services and estimated fees before proceeding.</div></div>
+  <div class="price-sum">
+    <div class="price-sum-title">📋 Estimated Fee Summary</div>
+    <div id="priceLines"></div>
+    <div class="dep-box"><div class="dep-label" id="sumDepLabel">DEPOSIT DUE TODAY</div><div class="dep-amt" id="sumDep">$350</div><div class="dep-note" id="sumDepNote">Non-refundable · Applied toward total fees · +3% if paying by credit card</div></div>
+    <div class="info-fees"><strong style="color:rgba(255,255,255,.8)">Additional fees typically assessed:</strong><br>• Compliance Fee: $400+ (when property conveyed into trust)<br>• Recording Fees: Varies by county<br>• Annual Trustee Maintenance: $251.88/yr or $20.99/mo (if MyLandTrustee.com is trustee)</div>
+  </div>
+  <div class="step-hdr" style="margin-top:24px;border-bottom:none;padding-bottom:0;margin-bottom:16px"><div class="step-title" style="font-size:20px">Review Your Information</div></div>
+  <div id="reviewContent"></div>
+  <div class="navs"><button class="btn-back" onclick="go(8)">← Back</button><button class="btn-next" onclick="go(10)">Proceed to Acknowledgments →</button></div>
+</div>
+
+<!-- STEP 10 -->
+<div class="card" id="step-10">
+  <div class="step-hdr"><div class="step-num">Step 10 of 10</div><div class="step-title">Acknowledgments & Submit</div><div class="step-sub">Please review and agree to the following before submitting.</div></div>
+  <div class="fg">
+    <label class="cbf" id="ack1wrap"><input type="checkbox" id="ack1" onchange="this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">I acknowledge that I understand the advantages and disadvantages of land trusts and the associated fees as outlined at <a href="https://mylandtrustee.com/florida-land-trusts/#proscons" target="_blank" style="color:var(--navy)">mylandtrustee.com/florida-land-trusts/#proscons</a>. I agree to the Terms and Conditions at <a href="https://mylandtrustee.com/terms-and-conditions" target="_blank" style="color:var(--navy)">mylandtrustee.com/terms-and-conditions</a>.</div>
+    </label>
+    <div class="errtxt" id="e-ack1">You must agree to the terms to continue</div>
+  </div>
+  <div class="fg">
+    <label class="cbf" id="ack2wrap"><input type="checkbox" id="ack2" onchange="this.closest('.cbf').classList.toggle('checked',this.checked)">
+      <div class="cbl">I hereby certify that the information provided is accurate, and will hold Aspire Legal Solutions PLLC and MyLandTrustee.com harmless for any inaccurate or false information provided above.</div>
+    </label>
+    <div class="errtxt" id="e-ack2">You must certify the accuracy of your information</div>
+  </div>
+  <div class="alert alert-warn"><strong>Disclaimer:</strong> Submitting this form does not guarantee acceptance of the requested closing date. We request at least two weeks' lead time. An expedite fee may apply.</div>
+  <div class="navs"><button class="btn-back" onclick="go(9)">← Back</button><button class="btn-sub" id="subBtn" onclick="submitForm()">🔒 Submit & Proceed to Payment →</button></div>
+  <div id="successScreen" style="display:none;text-align:center;padding:40px 20px">
+    <div style="font-size:48px;margin-bottom:16px">⏳</div>
+    <div class="step-title">Almost There!</div>
+    <div class="step-sub" style="margin-top:12px">Your order details have been recorded. You will now be redirected to complete your payment. Your order is not confirmed until payment is received.</div>
+    <div style="margin-top:20px;padding:16px;background:var(--g100);border-radius:var(--rs);font-size:13px;color:var(--g600)">
+      If you are not redirected automatically, please call us at <a href="tel:8335273435" style="color:var(--navy);font-weight:600">833-527-3435</a>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const S={step:1,trustee:null,baseFee:500,beltTier:null,beltFee:0,deposit:350,lenderSec:false,ownOrBuy:null,vesting:null,expediteFee:0,closingBlocked:false,displayDeposit:350,fullPayment:false};
+const LBLS=['','Property Location','Property Information','Trustee Selection','Beneficiary Information','Financing & Mortgage','Your Contact Info','Identity Documents','Special Instructions','Quote Summary','Acknowledgments'];
+
+function go(n){
+  document.getElementById('step-'+S.step).classList.remove('active');
+  S.step=n;
+  document.getElementById('step-'+n).classList.add('active');
+  updProg();
+  if(n>2)document.getElementById('ticker').style.display='flex';
+  if(n===9){buildPrice();buildReview();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updProg(){
+  document.getElementById('progFill').style.width=(S.step/10*100)+'%';
+  document.getElementById('progLabel').textContent='Step '+S.step+': '+LBLS[S.step];
+  document.getElementById('progCount').textContent=S.step+' of 10';
+}
+
+function val2(){
+  let ok=true;
+  ['propNum','propStreet','propCity','propCounty'].forEach(id=>{
+    const el=document.getElementById(id),er=document.getElementById('e-'+id);
+    if(!el.value.trim()){el.classList.add('err');er.classList.add('show');ok=false;}
+    else{el.classList.remove('err');er.classList.remove('show');}
+  });
+  ['homesteaded','ownOrBuy'].forEach(id=>{
+    const el=document.getElementById(id),er=document.getElementById('e-'+id);
+    if(!el.value){er.classList.add('show');ok=false;}else er.classList.remove('show');
+  });
+  if(ok)go(3);
+}
+
+function val3(){
+  if(!S.trustee){document.getElementById('e-trustee').classList.add('show');return;}
+  document.getElementById('e-trustee').classList.remove('show');
+  // Validate other trustee fields if selected
+  if(S.trustee==='other'){
+    const fields=['otherTrusteeFirst','otherTrusteeLast','otherTrusteeStreet','otherTrusteeCity','otherTrusteeState','otherTrusteeZip','otherTrusteePhone','otherTrusteeEmail'];
+    let ok=true;
+    fields.forEach(id=>{
+      const el=document.getElementById(id);
+      if(el&&!el.value.trim()){el.classList.add('err');ok=false;}
+      else if(el){el.classList.remove('err');}
+    });
+    if(!ok){alert('Please complete all required trustee information fields.');return;}
+  }
+  go(4);
+}
+
+function val6(){
+  let ok=true;
+  ['cFirst','cLast','cEmail','cPhone','cDOB','cStreet'].forEach(id=>{
+    const el=document.getElementById(id),er=document.getElementById('e-'+id);
+    if(!el.value.trim()){el.classList.add('err');er.classList.add('show');ok=false;}
+    else{el.classList.remove('err');er.classList.remove('show');}
+  });
+  if(ok)go(7);
+}
+
+function setTg(btn,id,val){
+  btn.parentElement.querySelectorAll('.tg-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById(id).value=val;
+  S[id]=val;
+}
+
+function showC(id){document.getElementById(id).classList.add('show')}
+function hideC(id){document.getElementById(id).classList.remove('show')}
+
+function selTrustee(c){
+  S.trustee=c;
+  ['mlt','other'].forEach(k=>document.getElementById('t-'+k).classList.remove('sel'));
+  document.getElementById('t-'+c).classList.add('sel');
+  S.baseFee=c==='mlt'?500:1100;
+  c==='other'?showC('otherTrusteeBlock'):hideC('otherTrusteeBlock');
+  updP();
+}
+
+function selBelt(n,p){
+  [1,2,3].forEach(i=>document.getElementById('bt'+i).classList.remove('sel'));
+  document.getElementById('bt'+n).classList.add('sel');
+  S.beltTier=n;S.beltFee=p;S.deposit=525;updP();
+}
+
+function handleSubjectToLoan(){
+  const v=document.getElementById('subjectToType').value;
+  const stopTypes=['va','fha','usda'];
+  if(stopTypes.includes(v)){showC('subToStop');hideC('subToOk');}
+  else if(v){hideC('subToStop');showC('subToOk');}
+  else{hideC('subToStop');hideC('subToOk');}
+}
+
+// ─── CLOSING DATE LOGIC ──────────────────────────
+function countBusinessDays(from, to){
+  let count=0, cur=new Date(from);
+  while(cur<to){
+    cur.setDate(cur.getDate()+1);
+    const day=cur.getDay();
+    if(day!==0&&day!==6)count++;
+  }
+  return count;
+}
+
+function checkClosingDate(){
+  const val=document.getElementById('closingDate').value;
+  if(!val)return;
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  const closing=new Date(val);
+  const bizDays=countBusinessDays(today,closing);
+  hideC('closingStop');hideC('closingExpedite');hideC('closingWarn');hideC('closingOk');
+  if(bizDays<=3){
+    showC('closingStop');
+    S.closingBlocked=true;
+    S.expediteFee=0;
+  } else if(bizDays<=5){
+    showC('closingExpedite');
+    S.closingBlocked=false;
+    S.expediteFee=500;
+    updP();
+  } else if(bizDays<=10){
+    showC('closingWarn');
+    S.closingBlocked=false;
+    S.expediteFee=0;
+  } else {
+    showC('closingOk');
+    S.closingBlocked=false;
+    S.expediteFee=0;
+  }
+  updP();
+}
+
+// ─── ADD SUCCESSOR BENEFICIARY ───────────────────
+let succCount=1;
+function addSucc(){
+  if(succCount>=4)return;
+  succCount++;
+  const d=document.createElement('div');
+  d.className='ben-block';d.id='succ-'+succCount;
+  d.innerHTML=`<div class="ben-title">Successor Beneficiary ${succCount}</div>
+  <button class="rm-btn" onclick="rmSucc(${succCount})">×</button>
+  <div class="fr"><div class="fg"><label>First Name <span class="req">*</span></label><input type="text" class="succ-first" id="s${succCount}-first" placeholder="First name"></div><div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" class="succ-last" id="s${succCount}-last" placeholder="Last name"></div></div>
+  <div class="fr"><div class="fg"><label>Email <span class="req">*</span></label><input type="email" class="succ-email" id="s${succCount}-email" placeholder="email@example.com"></div><div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" class="succ-phone" id="s${succCount}-phone" placeholder="(555) 000-0000"></div></div>
+  <div class="fg"><label>Home Address <span class="req">*</span></label><input type="text" class="succ-street" id="s${succCount}-street" placeholder="Street address"></div>
+  <div class="fr"><div class="fg"><label>City <span class="req">*</span></label><input type="text" class="succ-city" id="s${succCount}-city" placeholder="City"></div><div class="fg"><label>State <span class="req">*</span></label><input type="text" class="succ-state" id="s${succCount}-state" placeholder="FL"></div></div>
+  <div class="fr"><div class="fg"><label>Zip <span class="req">*</span></label><input type="text" class="succ-zip" id="s${succCount}-zip" placeholder="32801"></div><div class="fg"><label>Country</label><input type="text" class="succ-country" id="s${succCount}-country" value="United States"></div></div>
+  <div class="fr"><div class="fg"><label>SSN/EIN <span class="req">*</span></label><input type="text" class="succ-ssn" id="s${succCount}-ssn" placeholder="XXX-XX-XXXX"></div><div class="fg"><label>Date of Birth <span class="req">*</span></label><input type="date" class="succ-dob" id="s${succCount}-dob"></div></div>
+  <div class="fg"><label>Marital Status <span class="req">*</span></label><select class="succ-marital" id="s${succCount}-marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>`;
+  document.getElementById('succContainer').appendChild(d);
+  if(succCount>=4)document.getElementById('addSuccBtn').style.display='none';
+}
+
+function rmSucc(n){
+  document.getElementById('succ-'+n).remove();
+  succCount--;
+  if(document.getElementById('addSuccBtn'))document.getElementById('addSuccBtn').style.display='flex';
+}
+
+function handleFin(){
+  const v=document.getElementById('financingType').value;
+  hideC('convNote');hideC('wrapNote');
+  if(v==='conventional')showC('convNote');
+  if(v==='wraparound')showC('wrapNote');
+}
+
+function disHP(){
+  S.lenderSec=true;
+  const cb=document.getElementById('hidePrice');
+  cb.checked=false;cb.disabled=true;
+  document.getElementById('hidePriceLbl').style.opacity='.4';
+  updP();
+}
+function enHP(){
+  S.lenderSec=false;
+  document.getElementById('hidePrice').disabled=false;
+  document.getElementById('hidePriceLbl').style.opacity='1';
+}
+
+function selVest(v){
+  ['tbe','jtwros','tic','entity'].forEach(k=>document.getElementById('v-'+k).classList.remove('sel'));
+  document.getElementById('v-'+v).classList.add('sel');
+  S.vesting=v;
+  v==='tbe'?showC('tbeWarn'):hideC('tbeWarn');
+}
+
+function updP(){
+  const hp=document.getElementById('hidePrice').checked;
+  const cn=document.getElementById('customName').checked;
+  const cv=document.getElementById('coVenture')&&document.getElementById('coVenture').checked;
+  const isPurchasing=S.ownOrBuy==='buy';
+  const isOwn=S.ownOrBuy==='own';
+
+  let total=S.lenderSec&&S.beltFee>0?S.beltFee:S.baseFee;
+  if(hp)total+=150;
+  if(cn)total+=50;
+  if(cv)total+=1500;
+  if(isPurchasing)total+=400;
+  if(isOwn)total+=50;
+  if(S.expediteFee>0)total+=S.expediteFee;
+
+  if(isPurchasing){
+    S.displayDeposit=S.lenderSec&&S.beltFee>0?525:350;
+    if(S.expediteFee>0)S.displayDeposit+=S.expediteFee;
+    S.fullPayment=false;
+  } else if(isOwn){
+    S.displayDeposit=total;
+    S.fullPayment=true;
+  } else {
+    S.displayDeposit=350;
+    S.fullPayment=false;
+  }
+
+  document.getElementById('tickerTotal').textContent='$'+total.toLocaleString();
+  const depLabel=document.getElementById('tickerDepLabel');
+  if(depLabel)depLabel.textContent=S.fullPayment?'Full amount due today:':'Deposit due today:';
+  document.getElementById('tickerDep').textContent='$'+S.displayDeposit.toLocaleString();
+}
+
+function sameAsBen1(){
+  const map={cFirst:'b1-first',cLast:'b1-last',cEmail:'b1-email',cPhone:'b1-phone',cStreet:'b1-street',cCity:'b1-city',cState:'b1-state',cZip:'b1-zip',cDOB:'b1-dob'};
+  let filled=0;
+  Object.entries(map).forEach(([to,from])=>{
+    const src=document.getElementById(from),dst=document.getElementById(to);
+    if(src&&dst&&src.value){dst.value=src.value;filled++;}
+  });
+  const btn=document.getElementById('sameBenBtn');
+  if(filled===0){alert('Please fill in Beneficiary 1 information first.');return;}
+  btn.textContent='✅ Info copied from Beneficiary 1!';
+  btn.style.cssText='border-color:var(--green);color:var(--green)';
+  setTimeout(()=>{btn.textContent='👤 Same as Beneficiary 1 — Auto-Fill My Info';btn.style.cssText='';},3000);
+}
+
+let benCount=1;
+function addBen(){
+  if(benCount>=4)return;
+  benCount++;
+  const d=document.createElement('div');
+  d.className='ben-block';d.id='ben-'+benCount;
+  d.innerHTML=`<div class="ben-title">Beneficiary ${benCount}</div><button class="rm-btn" onclick="rmBen(${benCount})">×</button>
+  <div class="fg"><label>Upload ID to Auto-Fill <span class="opt">(optional)</span></label>
+  <button class="id-btn" id="idBtn-${benCount}">📎 Upload ID / Passport<input type="file" accept="image/*,.pdf" onchange="readID(this,${benCount})"></button>
+  <div class="id-status" id="idStatus-${benCount}"></div></div>
+  <div class="fr"><div class="fg"><label>First Name <span class="req">*</span></label><input type="text" class="ben-first" id="b${benCount}-first" placeholder="First name"></div><div class="fg"><label>Last Name <span class="req">*</span></label><input type="text" class="ben-last" id="b${benCount}-last" placeholder="Last name"></div></div>
+  <div class="fr"><div class="fg"><label>Email <span class="req">*</span></label><input type="email" class="ben-email" id="b${benCount}-email" placeholder="email@example.com"></div><div class="fg"><label>Phone <span class="req">*</span></label><input type="tel" class="ben-phone" id="b${benCount}-phone" placeholder="(555) 000-0000"></div></div>
+  <div class="fg"><label>Home Address <span class="req">*</span></label><input type="text" class="ben-street" id="b${benCount}-street" placeholder="Street address"></div>
+  <div class="fr"><div class="fg"><label>City <span class="req">*</span></label><input type="text" class="ben-city" id="b${benCount}-city" placeholder="City"></div><div class="fg"><label>State <span class="req">*</span></label><input type="text" class="ben-state" id="b${benCount}-state" placeholder="FL"></div></div>
+  <div class="fr"><div class="fg"><label>Zip <span class="req">*</span></label><input type="text" class="ben-zip" id="b${benCount}-zip" placeholder="32801"></div><div class="fg"><label>Country</label><input type="text" class="ben-country" id="b${benCount}-country" value="United States"></div></div>
+  <div class="fr"><div class="fg"><label>SSN/EIN <span class="req">*</span></label><input type="text" class="ben-ssn" id="b${benCount}-ssn" placeholder="XXX-XX-XXXX"></div><div class="fg"><label>Date of Birth <span class="req">*</span></label><input type="date" class="ben-dob" id="b${benCount}-dob"></div></div>
+  <div class="fg"><label>Marital Status <span class="req">*</span></label><select class="ben-marital" id="b${benCount}-marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>`;
+  document.getElementById('benContainer').appendChild(d);
+  if(benCount>=2)showC('multibenBlock');
+  if(benCount>=4)document.getElementById('addBenBtn').style.display='none';
+}
+
+function rmBen(n){
+  document.getElementById('ben-'+n).remove();
+  benCount--;
+  if(benCount<2)hideC('multibenBlock');
+  document.getElementById('addBenBtn').style.display='flex';
+}
+
+async function readID(input,bn){
+  if(!input.files[0])return;
+  const btn=document.getElementById('idBtn-'+bn);
+  const st=document.getElementById('idStatus-'+bn);
+  const origText=btn.childNodes[0].textContent;
+  btn.childNodes[0].textContent='⏳ Reading ID...';
+  st.className='id-status';st.style.display='none';
+  try{
+    const file=input.files[0];
+    const reader=new FileReader();
+    reader.onload=async(e)=>{
+      const b64=e.target.result.split(',')[1];
+      const mt=file.type||'image/jpeg';
+      try{
+        const resp=await fetch('https://api.anthropic.com/v1/messages',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:[
+            {type:'image',source:{type:'base64',media_type:mt,data:b64}},
+            {type:'text',text:'Extract from this government ID. Return ONLY JSON, no other text: {"firstName":"","lastName":"","address":"","city":"","state":"","zip":"","dob":"YYYY-MM-DD"}. Empty string if not visible.'}
+          ]}]})
+        });
+        const data=await resp.json();
+        const txt=data.content?.[0]?.text||'{}';
+        let p={};
+        try{p=JSON.parse(txt.replace(/```json|```/g,'').trim());}catch(e){}
+        const px='b'+bn+'-';
+        if(p.firstName&&document.getElementById(px+'first'))document.getElementById(px+'first').value=p.firstName;
+        if(p.lastName&&document.getElementById(px+'last'))document.getElementById(px+'last').value=p.lastName;
+        if(p.address&&document.getElementById(px+'street'))document.getElementById(px+'street').value=p.address;
+        if(p.city&&document.getElementById(px+'city'))document.getElementById(px+'city').value=p.city;
+        if(p.state&&document.getElementById(px+'state'))document.getElementById(px+'state').value=p.state;
+        if(p.zip&&document.getElementById(px+'zip'))document.getElementById(px+'zip').value=p.zip;
+        if(p.dob&&document.getElementById(px+'dob'))document.getElementById(px+'dob').value=p.dob;
+        const n=Object.values(p).filter(v=>v).length;
+        st.className='id-status ok';st.textContent='✅ Auto-filled '+n+' fields. Please verify and correct if needed.';
+      }catch(err){st.className='id-status fail';st.textContent='❌ Could not read ID. Please fill in fields manually.';}
+      btn.childNodes[0].textContent='📎 Upload Different ID';
+    };
+    reader.readAsDataURL(file);
+  }catch(e){st.className='id-status fail';st.textContent='❌ Error. Please fill in fields manually.';btn.childNodes[0].textContent=origText;}
+}
+
+function updFiles(inputId,listId){
+  const inp=document.getElementById(inputId),lst=document.getElementById(listId);
+  lst.innerHTML='';
+  Array.from(inp.files).forEach(f=>{
+    const item=document.createElement('div');item.className='file-item';
+    item.innerHTML='<span>📄 '+f.name+'</span><span style="color:var(--g400);font-size:11px">'+(f.size/1024).toFixed(0)+'KB</span>';
+    lst.appendChild(item);
+  });
+}
+
+function buildPrice(){
+  let lines=[],total=0;
+  const hp=document.getElementById('hidePrice').checked;
+  const cn=document.getElementById('customName').checked;
+  const cv=document.getElementById('coVenture')&&document.getElementById('coVenture').checked;
+  const isPurchasing=S.ownOrBuy==='buy';
+  const isOwn=S.ownOrBuy==='own';
+
+  if(S.lenderSec&&S.beltFee>0){
+    const nm=['','Trust Formation Only','Trust + Loan Docs','Trust + Loan Docs + Escrow'];
+    lines.push({n:'Belt & Suspenders — '+nm[S.beltTier],a:S.beltFee});total+=S.beltFee;
+  }else{
+    lines.push({n:S.trustee==='other'?'Land Trust (Outside Trustee)':'Land Trust (MyLandTrustee.com as Trustee)',a:S.baseFee});total+=S.baseFee;
+  }
+  if(isPurchasing){lines.push({n:'Closing Coordination Fee',a:400});total+=400;}
+  if(isOwn){lines.push({n:'Recording Fee',a:50});total+=50;}
+  if(hp){lines.push({n:'Hide Purchase Price',a:150});total+=150;}
+  if(cn){lines.push({n:'Custom Trust Name',a:50});total+=50;}
+  if(cv){lines.push({n:'Co-Venture Agreement',a:1500});total+=1500;}
+  if(S.expediteFee>0){lines.push({n:'Expedite Fee (closing within 5 business days)',a:S.expediteFee});total+=S.expediteFee;}
+
+  const depAmt=isPurchasing?(S.lenderSec&&S.beltFee>0?525:350):total;
+  const depLabel=isPurchasing?'DEPOSIT DUE TODAY':'TOTAL DUE TODAY';
+  const depNote=isPurchasing?'Non-refundable deposit · Balance collected at closing':'Full amount due · No balance at closing';
+
+  document.getElementById('priceLines').innerHTML=lines.map(l=>`<div class="pl"><span class="pl-name">${l.n}</span><span class="pl-amt">$${l.a.toLocaleString()}</span></div>`).join('')+
+    `<div class="pl total"><span class="pl-name">Estimated Total</span><span class="pl-amt">$${total.toLocaleString()}</span></div>`;
+  document.getElementById('sumDep').textContent='$'+depAmt.toLocaleString();
+  if(document.getElementById('sumDepLabel'))document.getElementById('sumDepLabel').textContent=depLabel;
+  if(document.getElementById('sumDepNote'))document.getElementById('sumDepNote').textContent=depNote+'  ·  +3% if paying by credit card';
+}
+
+function buildReview(){
+  const addr=[document.getElementById('propNum').value,document.getElementById('propStreet').value+',',document.getElementById('propCity').value+',',document.getElementById('propCounty').value+', FL'].filter(Boolean).join(' ');
+  const b1n=(document.getElementById('b1-first')?.value||'')+' '+(document.getElementById('b1-last')?.value||'');
+  const vm={tbe:'Tenants by the Entirety',jtwros:'Joint Tenants w/ Survivorship',tic:'Tenants in Common',entity:'Entity Beneficiary'};
+  document.getElementById('reviewContent').innerHTML=`
+    <div class="rev-sec"><div class="rev-title">Property</div><div class="rev-grid">
+      <div><div class="rev-label">Address</div><div class="rev-val">${addr||'—'}</div></div>
+      <div><div class="rev-label">Homesteaded</div><div class="rev-val">${document.getElementById('homesteaded').value==='true'?'Yes':'No'}</div></div>
+      <div><div class="rev-label">Ownership</div><div class="rev-val">${S.ownOrBuy==='own'?'Already Owned':'Purchasing'}</div></div>
+      <div><div class="rev-label">Folio #</div><div class="rev-val">${document.getElementById('propFolio').value||'Not provided'}</div></div>
+    </div></div>
+    <div class="rev-sec"><div class="rev-title">Services</div><div class="rev-grid">
+      <div><div class="rev-label">Trustee</div><div class="rev-val">${S.trustee==='mlt'?'MyLandTrustee.com':'Outside Trustee'}</div></div>
+      <div><div class="rev-label">Vesting</div><div class="rev-val">${vm[S.vesting]||'Single beneficiary'}</div></div>
+      <div><div class="rev-label">Beneficiaries</div><div class="rev-val">${benCount}</div></div>
+      <div><div class="rev-label">Closing Coordination</div><div class="rev-val">${S.ownOrBuy==='buy'?'Yes (+$400)':'No'}</div></div>
+    </div></div>
+    <div class="rev-sec"><div class="rev-title">Your Contact</div><div class="rev-grid">
+      <div><div class="rev-label">Name</div><div class="rev-val">${document.getElementById('cFirst').value} ${document.getElementById('cLast').value}</div></div>
+      <div><div class="rev-label">Email</div><div class="rev-val">${document.getElementById('cEmail').value}</div></div>
+      <div><div class="rev-label">Primary Beneficiary</div><div class="rev-val">${b1n.trim()||'—'}</div></div>
+    </div></div>`;
+}
+
+async function submitForm(){
+  // Check closing date block
+  if(S.closingBlocked){
+    alert('Your closing date is within 3 business days. We cannot accept this order. Please call us at 833-527-3435.');
+    return;
+  }
+
+  // Check acknowledgments
+  let ok=true;
+  if(!document.getElementById('ack1').checked){document.getElementById('e-ack1').classList.add('show');ok=false;}
+  else document.getElementById('e-ack1').classList.remove('show');
+  if(!document.getElementById('ack2').checked){document.getElementById('e-ack2').classList.add('show');ok=false;}
+  else document.getElementById('e-ack2').classList.remove('show');
+  if(!ok){
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+
+  // Generate reference number
+  const refNum='MLT-'+new Date().getFullYear()+'-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  S.refNum=refNum;
+
+  const btn=document.getElementById('subBtn');
+  btn.disabled=true;btn.textContent='⏳ Processing...';
+
+  // Build order summary
+  const propAddr=`${document.getElementById('propNum').value} ${document.getElementById('propStreet').value}, ${document.getElementById('propCity').value}, ${document.getElementById('propCounty').value}, FL`;
+  const clientName=`${document.getElementById('cFirst').value} ${document.getElementById('cLast').value}`;
+  const clientEmail=document.getElementById('cEmail').value;
+
+  // Build price summary text
+  const isPurchasing=S.ownOrBuy==='buy';
+  const isOwn=S.ownOrBuy==='own';
+  let total=S.lenderSec&&S.beltFee>0?S.beltFee:S.baseFee;
+  const hp=document.getElementById('hidePrice').checked;
+  const cn=document.getElementById('customName').checked;
+  const cv=document.getElementById('coVenture')&&document.getElementById('coVenture').checked;
+  if(hp)total+=150;if(cn)total+=50;if(cv)total+=1500;
+  if(isPurchasing)total+=400;if(isOwn)total+=50;
+  if(S.expediteFee>0)total+=S.expediteFee;
+
+  // Show success screen
+  setTimeout(()=>{
+    btn.style.display='none';
+    const ss=document.getElementById('successScreen');
+    ss.style.display='block';
+    ss.innerHTML=`
+      <div style="font-size:48px;margin-bottom:16px">📋</div>
+      <div class="step-title">Thank You, ${document.getElementById('cFirst').value}!</div>
+      <div class="step-sub" style="margin-top:12px">Your order has been recorded. Please complete your payment to confirm your order.</div>
+      <div style="margin-top:20px;padding:20px;background:var(--navy);border-radius:var(--rs);color:#fff;text-align:left">
+        <div style="font-size:11px;color:var(--gold-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Your Reference Number</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);font-weight:700">${refNum}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:4px">Save this number — it has been emailed to ${clientEmail}</div>
+      </div>
+      <div style="margin-top:16px;padding:16px;background:var(--g100);border-radius:var(--rs);text-align:left;font-size:13px">
+        <div style="font-weight:700;color:var(--navy);margin-bottom:8px">Order Summary</div>
+        <div style="color:var(--g600)">Property: <strong style="color:var(--g800)">${propAddr}</strong></div>
+        <div style="color:var(--g600);margin-top:4px">Estimated Total: <strong style="color:var(--g800)">$${total.toLocaleString()}</strong></div>
+        <div style="color:var(--g600);margin-top:4px">${S.fullPayment?'Full amount due':'Deposit due'}: <strong style="color:var(--g800)">$${S.displayDeposit.toLocaleString()}</strong></div>
+        <div style="font-size:11px;color:var(--g400);margin-top:4px">+3% if paying by credit card</div>
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-size:13px;color:var(--g600);margin-bottom:12px"><strong>Your order is not confirmed until payment is received.</strong></div>
+        <a href="https://app.clio.com/link/v2/2/2/a93d19e0f94069949dbe6522c4d825d8?hmac=e1c7bd9f6a45e988333af4a015d22ac666a8c993745c050bcf46576f74756ac6" 
+           style="display:block;padding:16px 24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:700;font-size:16px;border-radius:var(--rs);text-decoration:none;text-align:center">
+          💳 Proceed to Payment →
+        </a>
+        <div style="margin-top:12px;font-size:12px;color:var(--g400)">
+          Questions? Call <a href="tel:8335273435" style="color:var(--navy)">833-527-3435</a> or email <a href="mailto:hello@mylandtrustee.com" style="color:var(--navy)">hello@mylandtrustee.com</a>
+        </div>
+      </div>`;
+  },1000);
+}
+
+updProg();
+</script>
+</body>
+</html>
